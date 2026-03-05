@@ -1,0 +1,38 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config
+  profiles:
+    active: native
+    cloud:
+      config:
+        server:
+          health:
+            repositories:
+              gateway:
+                name: gateway
+              eureka:
+                name: discovery
+              service:
+                name: service
+
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${random.uuid}
+    statusPageUrlPath: /actuator
+    prefer-ip-address: true
+    status-page-url-path: /actuator/info
+    health-check-url-path: /actuator/health
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+      defaultZone: ${DISCOVERY_URL:http://localhost:8761/eureka/}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

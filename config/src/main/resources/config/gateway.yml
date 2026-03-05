@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import:
+      - classpath:common/discovery.yml
+      - classpath:common/log.yml
+  cloud:
+    gateway:
+      server:
+        webflux:
+          enabled: true
+          routes:
+            - id: service
+              uri: lb://service
+              predicates:
+                - Path=/app/srv/api/**
+          default-filters:
+            - StripPrefix=2
+      discovery:
+        server:
+          webflux:
+            discovery:
+              locator:
+                enabled: false
